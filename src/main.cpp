@@ -17,6 +17,10 @@ int main() {
       exit = 1;
       break;
     }
+    if(command.substr(0, 5) == "echo "){
+      std::cout << command.substr(5) << std::endl;
+      continue;
+    }
     std::cout << command << ": command not found" << std::endl;
   }
   
