@@ -6,11 +6,21 @@ int main() {
   std::cout << std::unitbuf;
   std::cerr << std::unitbuf;
 
-  std::cout << "$ ";
+  
   std::string command;
+  int exit = 0;
 
-  std::getline(std::cin, command);
+  while (exit == 0){
+    std::cout << "$ ";
+    std::getline(std::cin, command);
+    if(command == "exit"){
+      exit = 1;
+      break;
+    }
+    std::cout << command << ": command not found" << std::endl;
+  }
+  
+  
 
-  std::cout << command << ": command not found" << std::endl;
 
 }
